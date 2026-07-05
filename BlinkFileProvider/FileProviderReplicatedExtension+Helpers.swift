@@ -650,7 +650,7 @@ extension FileProviderReplicatedExtension {
     let progress = Progress(totalUnitCount: 10)
 
     var createFileCancellable: AnyCancellable? = self._itemTranslator(for: parentIdentifier)
-      .flatMap { t in t.create(name: fileName, mode: S_IRWXU).flatMap { $0.close() }.map { _ in t } }
+      .flatMap { t in t.create(name: fileName, mode: 0o666).flatMap { $0.close() }.map { _ in t } }
       .flatMap { $0.cloneWalkTo(fileName) }
       .flatMap { fileTranslator in
         log.debug("Writing attributes")
